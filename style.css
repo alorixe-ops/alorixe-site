@@ -1,0 +1,22 @@
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('police.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+:root { --bg: #fbfbfd; --text: #2b2f40; --strong: #0c0d14; --muted: #5b6178; --line: #dfe1ea; --accent: #5c33eb; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0c0d14; --text: #cfd3e2; --strong: #f8f9fc; --muted: #9da4be; --line: #262a3d; --accent: #b29eff; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.65 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; }
+.page { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+header { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; padding-block: 1.5rem; }
+.marque { display: flex; align-items: center; gap: .65rem; color: var(--strong); font-weight: 700; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .95rem; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+nav a { color: var(--muted); text-decoration: none; padding-block: .35rem; }
+nav a:hover, nav a[aria-current] { color: var(--strong); text-decoration: underline; }
+h1 { margin: 3rem 0 1rem; color: var(--strong); font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
+h2 { margin: 2.75rem 0 .6rem; color: var(--strong); font-size: 1.3rem; line-height: 1.3; letter-spacing: -.015em; }
+p { margin: 0 0 1rem; }
+.intro { font-size: 1.2rem; line-height: 1.55; }
+.date { color: var(--muted); font-size: .95rem; }
+ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+li { margin-bottom: .45rem; }
+code { font-family: 'Cascadia Mono', Consolas, monospace; font-size: .88em; overflow-wrap: anywhere; }
+footer { margin-top: 4rem; padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
