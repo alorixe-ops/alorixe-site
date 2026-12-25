@@ -3,39 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Alorixe Studio</title>
 <meta name="description" content="Application de bureau pour préparer, publier et suivre les vidéos de ses propres chaînes YouTube.">
+<meta name="theme-color" content="#141110">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://studio.alorixe.com/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="police.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<div class="page">
-<header>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="tete">
 <a class="marque" href="index.html"><img src="logo.svg" alt="" width="32" height="32">Alorixe Studio</a>
 <nav aria-label="Pages du site">
 <a href="index.html" aria-current="page">Accueil</a>
 <a href="confidentialite.html">Confidentialité</a>
 <a href="conditions.html">Conditions</a>
 </nav>
+<a class="bouton" href="https://alorixe.com/">alorixe.com</a>
 </header>
-<main>
+
+<main id="contenu" tabindex="-1">
+<div class="titre">
 <h1>Préparer ses vidéos YouTube et suivre leurs résultats</h1>
 <p class="intro">Alorixe Studio est une application Windows à usage privé. Elle aide son éditeur à écrire, monter, publier et suivre les vidéos des chaînes YouTube qu’il gère.</p>
+</div>
+
+<section class="sujet">
 <h2>À quoi sert la connexion à YouTube</h2>
-<p>Le propriétaire d’une chaîne la connecte avec son compte Google. L’application peut alors :</p>
+<div>
+<p>Le propriétaire d’une chaîne la connecte avec son compte Google. L’application peut alors&nbsp;:</p>
 <ul>
-<li>afficher les statistiques de la chaîne : vues, durée regardée, rétention, sources de trafic, impressions et clics ;</li>
-<li>modifier le titre, la description, les mots-clés, la miniature ou la visibilité d’une vidéo ;</li>
-<li>envoyer une vidéo, tout de suite ou à une date choisie ;</li>
+<li>afficher les statistiques de la chaîne&nbsp;: vues, durée regardée, rétention, sources de trafic, impressions et clics&nbsp;;</li>
+<li>modifier le titre, la description, les mots-clés, la miniature ou la visibilité d’une vidéo&nbsp;;</li>
+<li>envoyer une vidéo, tout de suite ou à une date choisie&nbsp;;</li>
 <li>lire les commentaires et y répondre.</li>
 </ul>
 <p>Chaque modification, réponse ou publication est confirmée par l’utilisateur avant d’être envoyée à YouTube.</p>
-<h2>Vos données</h2>
-<p>Les statistiques et l’autorisation Google sont enregistrées sur l’ordinateur de l’utilisateur. Elles ne sont ni vendues ni utilisées pour de la publicité. La <a href="confidentialite.html">politique de confidentialité</a> détaille ce qui est lu, conservé et transmis.</p>
-<h2>Accès</h2>
-<p>L’application n’est pas proposée au public. Elle est réservée à son éditeur et aux personnes qu’il autorise, selon les <a href="conditions.html">conditions d’utilisation</a>.</p>
-</main>
-<footer>Alorixe Studio, application indépendante, ni éditée ni approuvée par YouTube ou Google. Contact : <a href="mailto:alorixe%2Bcontact@gmail.com">alorixe+contact@gmail.com</a></footer>
 </div>
+</section>
+
+<section class="sujet">
+<h2>Vos données</h2>
+<div>
+<p>Les statistiques et l’autorisation Google sont enregistrées sur l’ordinateur de l’utilisateur. Elles ne sont ni vendues ni utilisées pour de la publicité. La <a href="confidentialite.html">politique de confidentialité</a> détaille ce qui est lu, conservé et transmis.</p>
+</div>
+</section>
+
+<section class="sujet">
+<h2>Accès</h2>
+<div>
+<p>L’application n’est pas proposée au public. Elle est réservée à son éditeur et aux personnes qu’il autorise, selon les <a href="conditions.html">conditions d’utilisation</a>.</p>
+</div>
+</section>
+</main>
+
+<footer class="pied">
+<div class="bas">
+<p>Alorixe Studio, application indépendante, ni éditée ni approuvée par YouTube ou Google.</p>
+<p>Contact&nbsp;: <a href="mailto:alorixe%2Bcontact@gmail.com">alorixe+contact@gmail.com</a></p>
+</div>
+</footer>
 </body>
 </html>

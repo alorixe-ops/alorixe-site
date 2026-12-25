@@ -1,22 +1,80 @@
 @font-face { font-family: 'Plus Jakarta Sans'; src: url('police.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
-:root { --bg: #fbfbfd; --text: #2b2f40; --strong: #0c0d14; --muted: #5b6178; --line: #dfe1ea; --accent: #5c33eb; color-scheme: light dark; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0c0d14; --text: #cfd3e2; --strong: #f8f9fc; --muted: #9da4be; --line: #262a3d; --accent: #b29eff; } }
+
+/* Same room as alorixe.com (tokens copied from site-accueil/style.css), house lights up: one still glow, then text. */
+:root {
+  color-scheme: dark;
+  --noir: #141110; --trait: rgb(255 236 220 / .1);
+  --fort: #faf5f0; --texte: #cdc3bb; --doux: #a0958d;
+  --a: #ffa35c; --b: #d9531c; --c: #4f1a0c;
+  --cadre: min(66rem, 100% - 3rem);
+}
+
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.65 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; }
-.page { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
-header { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; padding-block: 1.5rem; }
-.marque { display: flex; align-items: center; gap: .65rem; color: var(--strong); font-weight: 700; text-decoration: none; }
-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .95rem; }
-a { color: var(--accent); text-underline-offset: .2em; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
-nav a { color: var(--muted); text-decoration: none; padding-block: .35rem; }
-nav a:hover, nav a[aria-current] { color: var(--strong); text-decoration: underline; }
-h1 { margin: 3rem 0 1rem; color: var(--strong); font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
-h2 { margin: 2.75rem 0 .6rem; color: var(--strong); font-size: 1.3rem; line-height: 1.3; letter-spacing: -.015em; }
-p { margin: 0 0 1rem; }
-.intro { font-size: 1.2rem; line-height: 1.55; }
-.date { color: var(--muted); font-size: .95rem; }
-ul { margin: 0 0 1rem; padding-left: 1.2rem; }
-li { margin-bottom: .45rem; }
-code { font-family: 'Cascadia Mono', Consolas, monospace; font-size: .88em; overflow-wrap: anywhere; }
-footer { margin-top: 4rem; padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+html { background: var(--noir); -webkit-text-size-adjust: 100%; }
+body { position: relative; margin: 0; color: var(--texte); font: 400 1.0625rem/1.65 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; }
+h1, h2 { color: var(--fort); font-weight: 600; text-wrap: balance; }
+a { color: var(--fort); text-underline-offset: .22em; text-decoration-thickness: 1px; text-decoration-color: var(--a); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--a); outline-offset: 4px; border-radius: 6px; }
+main:focus { outline: 0; }
+code { color: var(--fort); font: .97em/1.4 Consolas, ui-monospace, Menlo, 'Cascadia Mono', monospace; white-space: nowrap; }
+.evitement { position: fixed; z-index: 30; left: 1rem; top: -5rem; padding: .7rem 1.1rem; border-radius: 10px; background: var(--fort); color: var(--noir); }
+.evitement:focus { top: 1rem; }
+
+/* the glow, and the grain that keeps it from banding */
+body::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: 46rem; background: url('grain.png'), radial-gradient(56% 70% at 80% -6%, var(--b), var(--c) 48%, var(--noir) 100%); background-blend-mode: overlay, normal; opacity: .85; mask-image: linear-gradient(#000 30%, transparent); -webkit-mask-image: linear-gradient(#000 30%, transparent); }
+
+/* top bar */
+.tete { position: fixed; z-index: 20; top: .9rem; left: 50%; translate: -50%; width: min(66rem, 100% - 1.5rem); display: flex; align-items: center; gap: 1.5rem; padding: .5rem .5rem .5rem .9rem; border-radius: 18px; background: rgb(26 21 19 / .72); border: 1px solid var(--trait); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); }
+.marque { display: flex; align-items: center; gap: .6rem; color: var(--fort); font-weight: 700; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+.marque img { border-radius: 9px; }
+.tete nav { display: flex; gap: .25rem; margin: 0 auto; }
+.tete nav a { padding: .45rem .85rem; border-radius: 10px; color: var(--texte); font-size: .9375rem; font-weight: 500; line-height: 1.6; text-decoration: none; }
+.tete nav a:hover { color: var(--fort); background: rgb(255 236 220 / .08); }
+.tete nav a[aria-current] { color: var(--fort); background: rgb(255 236 220 / .13); }
+.bouton { padding: .62rem 1.05rem; border-radius: 11px; background: var(--fort); color: #1b1513; font-size: .9375rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.6; text-decoration: none; white-space: nowrap; transition: background .15s; }
+.bouton:hover { background: #fff; }
+
+/* title, then one row per subject: its name on the left, its text on the right */
+main { width: var(--cadre); margin: 0 auto; }
+.titre { padding: clamp(9rem, 23vh, 13.5rem) 0 clamp(3.5rem, 9vh, 5.5rem); }
+h1 { max-width: 13em; font-size: clamp(2.35rem, 5.7vw, 4.75rem); letter-spacing: -.046em; word-spacing: .035em; line-height: 1.02; }
+.titre p { max-width: 41rem; margin-top: 1.5rem; }
+.titre .intro { color: #e2d8d0; font-size: 1.25rem; line-height: 1.5; }
+.titre .date { color: #cfbfb3; }
+.sujet { display: grid; grid-template-columns: 5fr 7fr; gap: 1rem clamp(2rem, 5vw, 4.5rem); padding: clamp(2.2rem, 5vh, 3.2rem) 0; border-top: 1px solid var(--trait); }
+h2 { font-size: clamp(1.45rem, 2.3vw, 1.85rem); letter-spacing: -.03em; word-spacing: .03em; line-height: 1.2; }
+.sujet > div { padding-top: .22rem; }
+.sujet p + p, .sujet ul + p { margin-top: 1.1rem; }
+.sujet p + ul { margin-top: .9rem; }
+.sujet li { padding: .72rem 0; border-top: 1px solid var(--trait); line-height: 1.55; }
+.sujet ul:not(:last-child) li:last-child { border-bottom: 1px solid var(--trait); }
+.sujet ul:last-child li:last-child { padding-bottom: 0; }
+.sujet ul:first-child li:first-child { padding-top: 0; border-top: 0; }
+
+/* foot, with the same sign as alorixe.com */
+.pied { margin-top: clamp(3rem, 8vh, 5rem); overflow: hidden; }
+.bas { width: var(--cadre); margin: 0 auto; padding-top: 1.8rem; border-top: 1px solid var(--trait); display: flex; justify-content: space-between; gap: .6rem 4rem; color: var(--doux); font-size: .875rem; }
+.bas a { color: var(--texte); }
+.bas p:last-child { white-space: nowrap; }
+.pied::after { content: 'Alorixe' / ''; display: block; margin: 1.2rem 0 -.215em; text-align: center; font-size: 28.6vw; font-weight: 700; line-height: 1; letter-spacing: -.074em; color: transparent; background: linear-gradient(transparent 12%, var(--c) 40%, var(--b) 66%, var(--a) 86%); background-clip: text; -webkit-background-clip: text; user-select: none; pointer-events: none; }
+
+@media (max-width: 47.99rem) {
+  :root { --cadre: calc(100% - 2rem); }
+  .tete { position: absolute; flex-wrap: wrap; justify-content: space-between; gap: .45rem; }
+  .tete nav { order: 3; width: calc(100% + .4rem); margin: 0 0 0 -.4rem; }
+  .tete nav a { flex: 1 1 auto; padding: .6rem .5rem; text-align: center; }
+  .bouton { padding: .6rem .85rem; font-size: .875rem; }
+  .titre { padding: 10.5rem 0 3rem; } .titre .intro { font-size: 1.125rem; }
+  h1 { font-size: clamp(2.05rem, 11vw, 3.6rem); }
+  .sujet { grid-template-columns: 1fr; }
+  .bas { flex-direction: column; }
+}
+@media print {
+  :root { color-scheme: light; --noir: #fff; --fort: #000; --texte: #222; --doux: #444; --trait: #ccc; }
+  body::before, .tete, .evitement, .pied::after { display: none; }
+  .titre { padding: 0 0 2rem; } .titre .intro, .titre .date { color: inherit; } .sujet { break-inside: avoid; }
+}
